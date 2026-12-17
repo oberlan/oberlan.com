@@ -1,0 +1,25 @@
+{
+  "_comentario": "Grafo da seção Ensino. x e y posicionam cada disciplina no desenho (viewBox de 950 x 400; cada caixa tem 170 x 78). 'nivel' controla a ordem da animação de entrada. 'externa': true marca disciplina de outro professor, mostrada só por ser pré-requisito. 'arestas' liga pré-requisito à disciplina seguinte. 'inicial' é a disciplina selecionada ao abrir a página.",
+  "inicial": "PAA",
+  "disciplinas": [
+    { "sigla": "IP", "nome": "Introdução à Programação", "x": 10, "y": 165, "nivel": 0, "linguagem": "Python", "topicos": "Variáveis, condicionais, repetição, funções e listas.", "situacao": "Material em preparação", "link": "" },
+    { "sigla": "PE", "nome": "Programação Estruturada", "x": 200, "y": 165, "nivel": 1, "linguagem": "C", "topicos": "Ponteiros, vetores, strings, structs e alocação dinâmica.", "situacao": "Material em preparação", "link": "" },
+    { "sigla": "RC", "nome": "Redes de Computadores", "x": 390, "y": 25, "nivel": 2, "externa": true, "topicos": "Disciplina ministrada por outro professor. Aparece aqui por ser pré-requisito de Segurança da Informação." },
+    { "sigla": "ED1", "nome": "Estrutura de Dados I", "x": 390, "y": 165, "nivel": 2, "linguagem": "C", "topicos": "Listas, pilhas, filas, tabelas de símbolos e árvores (ABB, AVL e rubro-negra).", "situacao": "Material on-line", "link": "https://ed1.oberlan.com" },
+    { "sigla": "PC", "nome": "Programação Competitiva", "x": 390, "y": 305, "nivel": 2, "linguagem": "C++ e Python", "topicos": "Técnicas e problemas para maratonas de programação e para a OBI.", "situacao": "Material on-line", "link": "https://pc.oberlan.com" },
+    { "sigla": "SI", "nome": "Segurança da Informação", "x": 580, "y": 25, "nivel": 3, "linguagem": "Linux e Python", "topicos": "Criptografia, vulnerabilidades e análise forense, com desafios práticos no CTF da disciplina.", "situacao": "Desafios no CTF", "link": "https://ctf.oberlan.com" },
+    { "sigla": "ED2", "nome": "Estrutura de Dados II", "x": 580, "y": 140, "nivel": 3, "linguagem": "C", "topicos": "Ordenação e estruturas de busca em memória primária e secundária.", "situacao": "Material em preparação", "link": "" },
+    { "sigla": "TG", "nome": "Teoria dos Grafos", "x": 580, "y": 265, "nivel": 3, "linguagem": "C e Python", "topicos": "Representações, buscas, caminhos mínimos, árvores geradoras e fluxos.", "situacao": "Material em preparação", "link": "" },
+    { "sigla": "PAA", "nome": "Projeto e Análise de Algoritmos", "x": 770, "y": 140, "nivel": 4, "linguagem": "C e pseudocódigo", "topicos": "Análise de complexidade, divisão e conquista, algoritmos gulosos e programação dinâmica.", "situacao": "Notas de aula em revisão", "link": "" }
+  ],
+  "arestas": [
+    ["IP", "PE"],
+    ["PE", "RC"],
+    ["PE", "ED1"],
+    ["PE", "PC"],
+    ["RC", "SI"],
+    ["ED1", "ED2"],
+    ["ED1", "TG"],
+    ["ED2", "PAA"]
+  ]
+}

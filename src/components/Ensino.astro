@@ -1,0 +1,374 @@
+---
+/*
+ * Grafo das disciplinas e seus pré-requisitos (dados em src/data/disciplinas.json).
+ * O desenho é gerado aqui, no build; a interação fica em src/scripts/grafo.ts.
+ */
+import dados from '../data/disciplinas.json';
+
+const W = 170; // largura de cada caixa
+const H = 78; // altura de cada caixa
+const disc = dados.disciplinas;
+const porSigla = Object.fromEntries(disc.map((d) => [d.sigla, d]));
+
+// quebra o nome em linhas de até 18 caracteres para caber na caixa
+const quebra = (n: string) => {
+  const linhas = [''];
+  for (const p of n.split(' ')) {
+    const atual = linhas[linhas.length - 1];
+    if (atual && (atual + ' ' + p).length > 18) linhas.push(p);
+    else linhas[linhas.length - 1] = atual ? atual + ' ' + p : p;
+  }
+  return linhas;
+};
+
+const arestas = dados.arestas.map(([a, b]) => {
+  const A = porSigla[a];
+  const B = porSigla[b];
+  const x1 = A.x + W;
+  const y1 = A.y + H / 2;
+  const x2 = B.x;
+  const y2 = B.y + H / 2;
+  const m = (x1 + x2) / 2;
+  return { a, b, nivel: B.nivel, d: `M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}` };
+});
+---
+
+<section class="ens" id="ensino">
+  <div class="wrap">
+    <div class="hd">
+      <h2>Ensino</h2>
+      <p>As disciplinas que ministro, ligadas pelos pré-requisitos. Escolha uma para ver o caminho até ela e o material disponível.</p>
+    </div>
+
+    <div class="g">
+      <div class="cab">
+        <span id="gcab">Do primeiro período aos últimos</span>
+        <span><i></i>Disciplina de outro professor, mostrada por ser pré-requisito</span>
+      </div>
+
+      <svg id="dag" viewBox="0 0 950 400" role="group" aria-label="Grafo das disciplinas e seus pré-requisitos">
+        {arestas.map((e) => <path class="e" data-a={e.a} data-b={e.b} pathLength="1" style={`--l:${e.nivel}`} d={e.d} />)}
+        {
+          disc.map((d) => (
+            <g class={`n${d.externa ? ' fora' : ''}`} data-k={d.sigla} tabindex="0" role="button" aria-label={d.nome} style={`--l:${d.nivel}`}>
+              <rect x={d.x} y={d.y} width={W} height={H} rx="10" />
+              <text class="s" x={d.x + 14} y={d.y + 28}>{d.sigla}</text>
+              <text class="nm" x={d.x + 14} y={d.y + 50}>
+                {quebra(d.nome).map((t, i) => <tspan x={d.x + 14} dy={i ? 18 : 0}>{t}</tspan>)}
+              </text>
+            </g>
+          ))
+        }
+      </svg>
+
+      <div class="lst">
+        {disc.map((d) => <button type="button" data-k={d.sigla} class={d.externa ? 'fora' : ''}>{d.sigla}</button>)}
+      </div>
+    </div>
+
+    <div class="pn" id="pn" aria-live="polite"></div>
+  </div>
+</section>
+
+<style is:global>
+  .ens {
+    background: var(--ox);
+    color: #fff;
+    padding: 72px 0 64px;
+  }
+
+  .ens .hd p {
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  .g {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    padding: 18px;
+  }
+
+  .g svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .g .cab {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.78);
+    margin-bottom: 6px;
+  }
+
+  .g .cab i {
+    display: inline-block;
+    width: 22px;
+    height: 12px;
+    border: 1.5px dashed #fff;
+    border-radius: 3px;
+    margin-right: 6px;
+    vertical-align: -1px;
+  }
+
+  /* arestas e caixas: aparecem nível a nível quando a seção entra na tela */
+  .e {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.35);
+    stroke-width: 2;
+    stroke-dasharray: 1;
+    transition: stroke 0.3s, stroke-width 0.3s;
+  }
+
+  /* a classe js (definida no layout) garante que, sem JavaScript, o grafo apareça completo */
+  .js .ens:not(.vis) .e {
+    stroke-dashoffset: 1;
+  }
+
+  .js .ens:not(.vis) .n {
+    opacity: 0;
+  }
+
+  .ens.vis .e {
+    animation: traca 0.6s ease-out both;
+    animation-delay: calc(var(--l) * 0.3s + 0.2s);
+  }
+
+  .e.on {
+    stroke: var(--mg);
+    stroke-width: 3.5;
+  }
+
+  .n {
+    cursor: pointer;
+  }
+
+  .ens.vis .n {
+    animation: aparece 0.4s ease-out both;
+    animation-delay: calc(var(--l) * 0.3s);
+  }
+
+  .n rect {
+    fill: #fff;
+    stroke: #fff;
+    stroke-width: 2;
+    transition: fill 0.3s, stroke 0.3s;
+  }
+
+  .n text {
+    fill: var(--ox);
+    font-family: var(--f-txt);
+    transition: fill 0.3s;
+  }
+
+  .n .s {
+    font-family: var(--f-tit);
+    font-weight: 800;
+    font-size: 21px;
+  }
+
+  .n .nm {
+    font-size: 14px;
+  }
+
+  .n.fora rect {
+    fill: transparent;
+    stroke: rgba(255, 255, 255, 0.75);
+    stroke-dasharray: 6 5;
+  }
+
+  .n.fora text {
+    fill: #fff;
+  }
+
+  .n:hover rect {
+    stroke: var(--mg);
+  }
+
+  .n.on rect {
+    fill: var(--mg);
+    stroke: var(--mg);
+  }
+
+  .n.on text {
+    fill: #fff;
+  }
+
+  .n.fora.on rect {
+    fill: color-mix(in srgb, var(--mg) 25%, transparent);
+    stroke: var(--mg);
+    stroke-dasharray: 6 5;
+  }
+
+  .n.cur rect {
+    stroke: var(--hl);
+  }
+
+  .n.sel rect {
+    stroke: #fff;
+    stroke-width: 4;
+  }
+
+  .n:focus-visible {
+    outline: none;
+  }
+
+  .n:focus-visible rect {
+    stroke: var(--hl);
+    stroke-width: 4;
+  }
+
+  @keyframes traca {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes aparece {
+    from {
+      opacity: 0;
+      transform: translateX(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .lst {
+    display: none;
+  }
+
+  /* painel com os detalhes da disciplina escolhida */
+  .pn {
+    margin-top: 16px;
+    background: #fff;
+    color: var(--ox);
+    border-radius: 14px;
+    padding: 24px 28px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1.5fr) minmax(0, 1fr) auto;
+    gap: 14px 32px;
+    align-items: center;
+  }
+
+  .pn > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .pn .sg {
+    font-family: var(--f-tit);
+    font-weight: 800;
+    font-size: 56px;
+    line-height: 0.9;
+    color: var(--mg);
+  }
+
+  .pn h3 {
+    font-size: 26px;
+  }
+
+  .pn p {
+    margin: 0;
+  }
+
+  .pn dl {
+    margin: 0;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 6px 16px;
+    font-size: 15px;
+  }
+
+  .pn dt {
+    font-weight: 600;
+  }
+
+  .pn dd,
+  .pn .cam,
+  .pn .em {
+    margin: 0;
+    color: var(--sec);
+  }
+
+  .pn .cam,
+  .pn .em {
+    font-size: 15px;
+  }
+
+  .pn .em {
+    max-width: 16ch;
+  }
+
+  .pn a.go {
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: 99px;
+    background: var(--mg);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .pn a.go:hover {
+    background: var(--ox);
+  }
+
+  @media (max-width: 860px) {
+    .g svg {
+      display: none;
+    }
+
+    .lst {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .lst button {
+      font: 600 15px var(--f-txt);
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 99px;
+      border: 1.5px solid #fff;
+      background: transparent;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .lst button.fora {
+      border-style: dashed;
+    }
+
+    .lst button.on {
+      background: var(--mg);
+      border-color: var(--mg);
+    }
+
+    .lst button.sel {
+      background: #fff;
+      color: var(--ox);
+      border-color: #fff;
+    }
+
+    .pn {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 22px;
+    }
+  }
+</style>
+
+<script>
+  import '../scripts/grafo.ts';
+</script>

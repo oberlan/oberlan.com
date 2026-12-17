@@ -1,0 +1,108 @@
+---
+/* Linhas de pesquisa e orientações em andamento. */
+const linhas = [
+  {
+    formula: 'min cᵀx  s.a.  Ax ≤ b,  x ∈ ℤⁿ',
+    titulo: 'Otimização linear e inteira',
+    texto: 'Modelos de programação linear, inteira e inteira mista para problemas de corte, empacotamento e roteamento.',
+  },
+  {
+    formula: 'flag{...}',
+    titulo: 'Segurança da informação',
+    texto: 'Interesse mais recente, ligado à disciplina que ministro. Oriento uma iniciação científica sobre detecção de intrusão com aprendizado de máquina.',
+  },
+];
+
+const orientacoes = [
+  'Corte bidimensional com dimensões abertas (IC)',
+  'Carregamento de contêineres com restrição de acesso LIFO (IC)',
+  'Roteamento de veículos elétricos com recarga parcial (IC)',
+  'Execução segura de código em sandbox (TCC)',
+];
+---
+
+<section class="sec" id="pesquisa">
+  <div class="wrap">
+    <div>
+      <h2>Pesquisa</h2>
+      <p class="sub">Alunos interessados em iniciação científica podem me procurar no atendimento.</p>
+    </div>
+    <div>
+      <div class="lps">
+        {
+          linhas.map((l) => (
+            <div class="lp">
+              <code>{l.formula}</code>
+              <h3>{l.titulo}</h3>
+              <p>{l.texto}</p>
+            </div>
+          ))
+        }
+      </div>
+      <h3 class="t3">Orientações em andamento</h3>
+      <ul class="ori">
+        {orientacoes.map((o) => <li>{o}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .lps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .lp {
+    background: var(--pl);
+    border-radius: 14px;
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .lp h3 {
+    font-size: 22px;
+  }
+
+  .lp p {
+    margin: 0;
+  }
+
+  .lp code {
+    font: 500 15px/1.5 var(--f-mono);
+    color: var(--mg);
+  }
+
+  .t3 {
+    font-size: 21px;
+    font-weight: 700;
+    margin: 36px 0 14px;
+  }
+
+  .ori {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 10px;
+  }
+
+  .ori li {
+    padding-left: 20px;
+    position: relative;
+  }
+
+  .ori li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 8px;
+    height: 8px;
+    border-radius: 99px;
+    background: var(--mg);
+  }
+</style>

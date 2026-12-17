@@ -1,0 +1,8 @@
+---
+/* UFES Scheduler: grade de horários montada (a = aula escolhida, b = destaque). */
+const celulas = 'a.a.b.a.a.b.ab.'.split('');
+---
+
+<div class="mini">
+  {celulas.map((c) => <i class={c === 'a' ? 'a' : c === 'b' ? 'b' : undefined}></i>)}
+</div>

@@ -1,0 +1,361 @@
+---
+/*
+ * Quadro de horários da semana e atendimento. Só aparece com aulas em
+ * andamento. A grade, a linha do agora e o detalhe são montados por
+ * src/scripts/periodos.ts.
+ */
+---
+
+<section class="hr" id="horario" data-per hidden>
+  <div class="wrap">
+    <div class="hd">
+      <h2>Horário da semana</h2>
+      <p>Clique num horário para ver a sala e o material da disciplina.</p>
+    </div>
+
+    <div class="qd">
+      <div class="gr" id="gr"></div>
+      <div class="dias" id="dias"></div>
+      <div class="rod1">
+        <div class="lg">
+          <span data-t="aula"><i class="i-aula"></i>Aula</span>
+          <span data-t="atd"><i class="i-atd"></i>Atendimento</span>
+          <span data-t="ext"><i class="i-ext"></i>Extensão</span>
+          <span><i class="i-ag"></i>Agora</span>
+        </div>
+        <span id="hper"></span>
+      </div>
+    </div>
+
+    <div class="dt" id="dt"></div>
+
+    <div class="ate" id="atendimento">
+      <div>
+        <h3>Atendimento</h3>
+        <p id="atx"></p>
+      </div>
+      <div>
+        <p id="aty"></p>
+        <ol>
+          <li>coloque a sigla da disciplina no assunto, por exemplo "[ED1] dúvida na lista 3";</li>
+          <li>diga sua turma e o que você já tentou;</li>
+          <li>em dúvidas de código, envie o arquivo em vez de um print da tela.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .hr {
+    background: var(--pl);
+    padding: 72px 0;
+  }
+
+  .hr .hd p {
+    color: var(--mut);
+  }
+
+  .qd {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px 16px 12px;
+  }
+
+  .gr {
+    display: grid;
+    grid-template-columns: 48px repeat(5, minmax(0, 1fr));
+    gap: 0 8px;
+  }
+
+  .gr .dh {
+    font-family: var(--f-tit);
+    font-weight: 700;
+    font-size: 16px;
+    padding: 4px 8px 10px;
+    border-radius: 8px 8px 0 0;
+  }
+
+  .gr .dh small {
+    display: block;
+    font: 400 13px var(--f-txt);
+    color: var(--mut);
+  }
+
+  .gr .dh.hj,
+  .col.hj {
+    background-color: color-mix(in srgb, var(--mg) 7%, transparent);
+  }
+
+  .hs,
+  .col {
+    position: relative;
+    height: 440px;
+  }
+
+  .hs span {
+    position: absolute;
+    right: 6px;
+    font-size: 13px;
+    color: var(--mut);
+    transform: translateY(-50%);
+  }
+
+  .col {
+    border-left: 1px solid var(--line);
+    background-image: repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px 40px);
+  }
+
+  /* blocos do quadro (e botões da lista no celular) */
+  .bl {
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    border-radius: 8px;
+    padding: 8px 10px;
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    overflow: hidden;
+    border: 1.5px solid transparent;
+  }
+
+  .bl b {
+    font-family: var(--f-tit);
+    font-size: 16px;
+    line-height: 1.15;
+  }
+
+  .bl span {
+    font-size: 13px;
+    line-height: 1.3;
+  }
+
+  .bl:hover {
+    border-color: var(--mg);
+  }
+
+  .aula {
+    background: var(--ox);
+    color: #fff;
+  }
+
+  .atd {
+    background: transparent;
+    color: var(--ink);
+    border: 1.5px dashed var(--ink) !important;
+  }
+
+  .ext {
+    background: color-mix(in srgb, var(--ox) 14%, var(--bg));
+    color: var(--ink);
+  }
+
+  /* aula de agora (ou o próximo compromisso) */
+  .ag2 {
+    background: var(--mg);
+    color: #fff;
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--mg) 28%, transparent);
+  }
+
+  /* bloco selecionado pelo clique */
+  .esc {
+    outline: 3px solid var(--hl);
+    outline-offset: 2px;
+  }
+
+  .ln {
+    position: absolute;
+    left: -6px;
+    right: 0;
+    height: 2px;
+    background: var(--mg);
+    z-index: 2;
+    pointer-events: none;
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform 0.9s cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+
+  .ln.vis {
+    transform: scaleX(1);
+  }
+
+  .ln::before {
+    content: '';
+    position: absolute;
+    left: -1px;
+    top: -5px;
+    width: 12px;
+    height: 12px;
+    border-radius: 99px;
+    background: var(--mg);
+  }
+
+  .rod1 {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin-top: 12px;
+    font-size: 14px;
+    color: var(--mut);
+  }
+
+  .lg {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+  }
+
+  .lg i {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    margin-right: 6px;
+    vertical-align: -1px;
+  }
+
+  .lg .i-aula {
+    background: var(--ox);
+  }
+
+  .lg .i-atd {
+    border: 1.5px dashed var(--ink);
+  }
+
+  .lg .i-ext {
+    background: color-mix(in srgb, var(--ox) 14%, var(--bg));
+  }
+
+  .lg .i-ag {
+    background: var(--mg);
+  }
+
+  .dt {
+    margin-top: 16px;
+    background: #fff;
+    color: var(--ox);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px 24px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px 24px;
+    align-items: center;
+  }
+
+  .dt h3 {
+    font-size: 24px;
+  }
+
+  .dt p {
+    margin: 4px 0 0;
+    color: var(--sec);
+    font-size: 16px;
+  }
+
+  .dt a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: 99px;
+    background: var(--mg);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .dt a:hover {
+    background: var(--ox);
+  }
+
+  .ate {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 20px 48px;
+    border-top: 1px solid var(--line);
+    padding-top: 36px;
+  }
+
+  .ate h3 {
+    font-size: 26px;
+  }
+
+  .ate p {
+    margin: 0;
+    color: var(--mut);
+  }
+
+  .ate h3 + p {
+    margin-top: 10px;
+  }
+
+  .ate ol {
+    margin: 10px 0 0;
+    padding-left: 22px;
+    display: grid;
+    gap: 6px;
+  }
+
+  .ate a {
+    color: var(--ink);
+  }
+
+  .dias {
+    display: none;
+  }
+
+  @media (max-width: 760px) {
+    .gr {
+      display: none;
+    }
+
+    .dias {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .dias h3 {
+      font-size: 17px;
+      margin-bottom: 6px;
+    }
+
+    .dias h3.hj {
+      color: var(--mg);
+    }
+
+    .dias button {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 14px;
+      margin-bottom: 6px;
+      border-radius: 10px;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+    }
+
+    .dt,
+    .ate {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
+
+<script>
+  import '../scripts/periodos.ts';
+</script>

@@ -1,0 +1,132 @@
+/*
+ * Estilos compartilhados pela página.
+ * A paleta inteira sai de quatro cores: --ox (azul-oxford das faixas),
+ * --mg (magenta de destaque), --mg2 (magenta claro sobre o azul) e --hl
+ * (amarelo das marcações). As demais cores são derivadas delas.
+ */
+:root {
+  color-scheme: light dark;
+  --ox: #0b1f4b;
+  --mg: #e0115f;
+  --mg2: #ff8fb8;
+  --hl: #ffe14d;
+  --bg: light-dark(#ffffff, color-mix(in srgb, var(--ox) 60%, #000));
+  --ink: light-dark(var(--ox), #eceef4);
+  --mut: light-dark(color-mix(in srgb, var(--ox) 70%, #888), #aab0c2);
+  --line: light-dark(color-mix(in srgb, var(--ox) 12%, #fff), color-mix(in srgb, var(--ox) 70%, #555));
+  --pl: light-dark(color-mix(in srgb, var(--ox) 5%, #fff), color-mix(in srgb, var(--ox) 80%, #222));
+  --sec: color-mix(in srgb, var(--ox) 78%, #777);
+  --f-tit: "Red Hat Display", system-ui, sans-serif;
+  --f-txt: "Red Hat Text", system-ui, sans-serif;
+  --f-mono: "Red Hat Mono", ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 17px/1.6 var(--f-txt);
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--f-tit);
+  line-height: 1.05;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 3px solid var(--mg);
+  outline-offset: 3px;
+}
+
+.wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* cabeçalho de seção usado em Horário, Ensino e Projetos */
+.hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px 40px;
+  margin-bottom: 24px;
+}
+
+.hd h2 {
+  font-size: clamp(32px, 4vw, 46px);
+  font-weight: 800;
+}
+
+.hd p {
+  margin: 0;
+  max-width: 52ch;
+}
+
+/* seções em duas colunas (título à esquerda, conteúdo à direita) */
+.sec {
+  padding: 80px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.sec > .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 28px 48px;
+}
+
+.sec h2 {
+  font-size: clamp(32px, 4vw, 46px);
+  font-weight: 800;
+}
+
+.sec .sub {
+  margin: 12px 0 0;
+  color: var(--mut);
+  max-width: 32ch;
+}
+
+@media (max-width: 860px) {
+  .sec {
+    padding: 60px 0;
+  }
+
+  .sec > .wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}

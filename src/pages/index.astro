@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import Capa from '../components/Capa.astro';
+import Semestre from '../components/Semestre.astro';
+import Horario from '../components/Horario.astro';
+import Ensino from '../components/Ensino.astro';
+import Pesquisa from '../components/Pesquisa.astro';
+import Projetos from '../components/Projetos.astro';
+import Rodape from '../components/Rodape.astro';
+---
+
+<Base
+  titulo="Oberlan C. Romão"
+  descricao="Professor do Departamento de Computação e Eletrônica da Ufes, em São Mateus. Disciplinas, horários, pesquisa em otimização e projetos para as aulas."
+>
+  <Capa />
+  <main>
+    <Semestre />
+    <Horario />
+    <Ensino />
+    <Pesquisa />
+    <Projetos />
+  </main>
+  <Rodape />
+</Base>

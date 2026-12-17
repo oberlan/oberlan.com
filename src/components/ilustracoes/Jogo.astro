@@ -1,0 +1,21 @@
+---
+/* BaseParaJogo: laço de jogo com as funções da biblioteca e uma cena com as imagens do repositório. */
+const blocos = [0, 30, 60, 90];
+---
+
+<div class="jg">
+  <div>
+    <span><span class="mg">while</span>{' True:'}</span>
+    <span>{'  '}<span class="mg">if</span>{' teclaPressionada(K_UP):'}</span>
+    <span>{'    y -= 10'}</span>
+    <span>{'  desenhaImagem(nave, x, y)'}</span>
+    <span>{'  atualizaTelaJogo()'}</span>
+  </div>
+  <div class="cena">
+    {blocos.map((x) => <img src="/img/jogo/bloco.png" style={`left:${x}px;top:0`} alt="" />)}
+    <img src="/img/jogo/moeda.png" style="left:22px;top:44px;width:22px;height:22px" alt="" />
+    <img src="/img/jogo/moeda.png" style="left:74px;top:60px;width:22px;height:22px" alt="" />
+    <img src="/img/jogo/laser.png" style="left:56px;top:84px;width:8px;height:22px" alt="" />
+    <img src="/img/jogo/nave.png" style="left:34px;top:112px;width:52px;height:40px" alt="" />
+  </div>
+</div>

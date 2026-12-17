@@ -1,0 +1,256 @@
+---
+/*
+ * Capa: menu, apresentação (sobre mim) e formação.
+ * O cartão do agora (#ag) e o aviso de recesso ou afastamento (#rc) são
+ * preenchidos por src/scripts/periodos.ts conforme a data.
+ */
+const formacao = [
+  {
+    ano: 2017,
+    titulo: 'Doutorado em Ciência da Computação',
+    texto: 'USP, 2013 a 2017. Tese',
+    trabalho: 'O problema de corte não-guilhotinado multiperíodo com sobras aproveitáveis',
+    link: 'https://www.teses.usp.br/teses/disponiveis/45/45134/tde-01022018-180800/pt-br.php',
+    orientador: 'Ernesto G. Birgin',
+  },
+  {
+    ano: 2013,
+    titulo: 'Mestrado em Ciência da Computação',
+    texto: 'UFV, 2011 a 2013. Dissertação',
+    trabalho:
+      'Métodos para redução integrada do consumo de energia e do atraso na entrega de dados em Redes de Sensores Sem Fio',
+    link: 'http://www.dpi.ufv.br/arquivos/ppgcc/dissertacoes/2013-ms-Oberlan_Christo_Rom%C3%A3o.pdf',
+    orientador: 'André Gustavo dos Santos',
+  },
+  {
+    ano: 2011,
+    titulo: 'Bacharelado em Ciência da Computação',
+    texto: 'UFV, 2008 a 2011. Monografia sobre',
+    trabalho: 'apoio à decisão no carregamento de veículos com empacotamento tridimensional',
+    link: '',
+    orientador: 'André Gustavo dos Santos',
+  },
+];
+---
+
+<header class="capa">
+  <div class="wrap topo">
+    <b>oberlan.com</b>
+    <nav aria-label="Seções">
+      <a href="#sobre">Sobre mim</a>
+      <a href="#semestre" id="nsem" data-sem hidden>Neste semestre</a>
+      <a href="#horario" data-per hidden>Horário</a>
+      <a href="#ensino">Ensino</a>
+      <a href="#pesquisa">Pesquisa</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
+
+  <div class="wrap sb" id="sobre">
+    <div>
+      <h1>Oberlan C. Romão</h1>
+      <p class="lead">
+        Sou professor associado do Departamento de Computação e Eletrônica da Universidade Federal do
+        Espírito Santo (Ufes), no campus de São Mateus. Fiz graduação e mestrado em Ciência da Computação
+        na Universidade Federal de Viçosa e doutorado no Instituto de Matemática e Estatística da USP,
+        concluído em 2017.
+      </p>
+      <p>
+        Trabalho com otimização, principalmente otimização combinatória, programação linear, algoritmos
+        heurísticos e metaheurísticas. Também tenho me dedicado à segurança da informação, área em que
+        mantenho uma plataforma de desafios para as aulas e oriento uma iniciação científica sobre detecção
+        de intrusão com aprendizado de máquina. Dou aulas para Ciência e Engenharia da Computação, participo
+        da coordenação de curso e coordeno o Clube de Programação e o Encontro Norte Capixaba de Computação.
+      </p>
+      <a class="ag" id="ag" href="#horario" data-per hidden aria-live="polite"></a>
+      <p class="rc" id="rc" hidden></p>
+    </div>
+
+    <div class="fm">
+      <h2>Formação</h2>
+      <ol>
+        {
+          formacao.map((f) => (
+            <li>
+              <b>{f.ano}</b>
+              <span>
+                <strong>{f.titulo}</strong>, {f.texto}{' '}
+                {f.link ? <a href={f.link}>{f.trabalho}</a> : f.trabalho}, orientada por {f.orientador}.
+              </span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</header>
+
+<style is:global>
+  .capa {
+    background: var(--ox);
+    color: #fff;
+    padding-bottom: 72px;
+  }
+
+  .topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+  .topo b {
+    font-family: var(--f-tit);
+    font-weight: 800;
+    font-size: 18px;
+  }
+
+  .topo nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 22px;
+  }
+
+  .topo nav a {
+    text-decoration: none;
+    font-size: 15px;
+    padding: 10px 0;
+    opacity: 0.85;
+  }
+
+  .topo nav a:hover {
+    opacity: 1;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+
+  .sb {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 40px 56px;
+    padding-top: 48px;
+  }
+
+  .sb h1 {
+    font-size: clamp(40px, 5.6vw, 72px);
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    margin-bottom: 24px;
+  }
+
+  .sb p {
+    margin: 0 0 14px;
+    color: rgba(255, 255, 255, 0.8);
+    max-width: 60ch;
+  }
+
+  .sb .lead {
+    font-size: 20px;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 16px;
+    max-width: 54ch;
+  }
+
+  /* cartão do agora / próximo compromisso */
+  .ag {
+    margin-top: 28px;
+    max-width: 560px;
+    background: var(--mg);
+    border-radius: 14px;
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-decoration: none;
+  }
+
+  .ag small {
+    font-size: 14px;
+    font-weight: 600;
+    opacity: 0.92;
+  }
+
+  .ag strong {
+    font-family: var(--f-tit);
+    font-size: 24px;
+    line-height: 1.15;
+  }
+
+  .ag span {
+    font-size: 15px;
+  }
+
+  .ag:hover {
+    box-shadow: inset 0 0 0 3px #fff;
+  }
+
+  /* aviso de recesso ou afastamento */
+  .sb .rc {
+    margin: 28px 0 0;
+    max-width: 560px;
+    border: 1.5px dashed rgba(255, 255, 255, 0.5);
+    border-radius: 14px;
+    padding: 16px 20px;
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.86);
+  }
+
+  .rc strong,
+  .rc a {
+    color: #fff;
+  }
+
+  .rc a {
+    text-underline-offset: 3px;
+  }
+
+  .fm {
+    align-self: start;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    padding: 22px;
+  }
+
+  .fm h2 {
+    font-size: 19px;
+    margin-bottom: 14px;
+  }
+
+  .fm ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+  }
+
+  .fm li {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: 12px;
+    font-size: 16px;
+  }
+
+  .fm b {
+    font-family: var(--f-tit);
+    font-weight: 800;
+    color: var(--mg2);
+  }
+
+  .fm a {
+    color: #fff;
+    text-underline-offset: 3px;
+  }
+
+  @media (max-width: 860px) {
+    .sb {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

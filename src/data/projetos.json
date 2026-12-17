@@ -1,0 +1,69 @@
+{
+  "_comentario": "Cartões da seção Projetos, na ordem em que aparecem. 'ilustracao' escolhe o componente em src/components/ilustracoes (sem ilustração própria, o cartão usa a padrão). 'link' vazio deixa o cartão sem clique. 'tipo' pode ser 'site' (mostra o endereço) ou 'github' (mostra 'Ver no GitHub').",
+  "projetos": [
+    {
+      "nome": "CTF Platform",
+      "descricao": "Desafios Capture the Flag usados nas aulas de Segurança da Informação.",
+      "tecnologias": "Flask",
+      "link": "https://ctf.oberlan.com",
+      "tipo": "site",
+      "ilustracao": "ctf"
+    },
+    {
+      "nome": "Coffee",
+      "descricao": "Juiz on-line para problemas no estilo da OBI, usado nas listas de exercícios.",
+      "tecnologias": "Flask e Bootstrap",
+      "link": "",
+      "tipo": "site",
+      "ilustracao": "coffee"
+    },
+    {
+      "nome": "CodeRunner",
+      "descricao": "Executa o código das páginas das disciplinas em sandbox, sobre uma instalação própria do Piston.",
+      "tecnologias": "Piston e gateway em Flask",
+      "link": "https://github.com/oberlan/piston",
+      "tipo": "github",
+      "ilustracao": "coderunner"
+    },
+    {
+      "nome": "Sites das disciplinas",
+      "descricao": "Material interativo com figuras, exercícios e código executável no navegador.",
+      "tecnologias": "Next.js e Fumadocs",
+      "link": "https://ed1.oberlan.com",
+      "tipo": "site",
+      "ilustracao": "sites"
+    },
+    {
+      "nome": "BaseParaJogo",
+      "descricao": "Funções simples sobre o PyGame para os alunos de Introdução à Programação criarem jogos sem precisar de orientação a objetos.",
+      "tecnologias": "Python e PyGame",
+      "link": "https://github.com/oberlan/BaseParaJogo",
+      "tipo": "github",
+      "ilustracao": "jogo"
+    },
+    {
+      "nome": "Modelo LaTeX de TCC",
+      "descricao": "Modelo para o TCC (PG) de Ciência da Computação e Engenharia de Computação, seguindo as normas da ABNT.",
+      "tecnologias": "LaTeX",
+      "link": "https://github.com/oberlan/modelo-latex-tcc",
+      "tipo": "github",
+      "ilustracao": "tcc"
+    },
+    {
+      "nome": "UFES Scheduler",
+      "descricao": "Monta a grade de horários do semestre a partir do PPC e dos arquivos do SIGAA.",
+      "tecnologias": "Flask e React",
+      "link": "",
+      "tipo": "site",
+      "ilustracao": "scheduler"
+    },
+    {
+      "nome": "SAGA",
+      "descricao": "Acompanhamento da situação acadêmica dos alunos para a coordenação do curso.",
+      "tecnologias": "Uso interno",
+      "link": "",
+      "tipo": "site",
+      "ilustracao": "saga"
+    }
+  ]
+}

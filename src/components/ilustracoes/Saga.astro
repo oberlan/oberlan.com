@@ -1,0 +1,22 @@
+---
+/* SAGA: situação de um aluno no PPC, período a período (c = cursada, e = em curso, - = pendente). */
+const periodos = ['ccccc', 'ccccc', 'cccce', 'ccccc', 'ccccc', 'eeee-', '-----', '-----'];
+const classe = (x: string) => (x === 'c' ? 'c' : x === 'e' ? 'e' : undefined);
+---
+
+<span class="dim">Aluno ingressante em 2021/1, 6º período</span>
+<div class="ppc">
+  {
+    periodos.map((p, k) => (
+      <div>
+        <b>{k + 1}º</b>
+        {[...p].map((x) => <i class={classe(x)} />)}
+      </div>
+    ))
+  }
+</div>
+<div class="lg2">
+  <span><i class="c"></i>cursada</span>
+  <span><i class="e"></i>em curso</span>
+  <span><i></i>pendente</span>
+</div>

@@ -1,0 +1,12 @@
+# dependências e saída do build
+node_modules/
+dist/
+.astro/
+
+
+# sistema e editores
+.DS_Store
+.vscode/
+.idea/
+*.log
+.env*

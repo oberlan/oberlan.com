@@ -1,0 +1,197 @@
+{
+  "_comentario": "Períodos letivos e afastamentos. A página decide sozinha, pela data de hoje, o que mostrar. Cada período tem tipo 'aulas' (com disciplinas e horário) ou 'afastamento' (com motivo, descrição e contato). Dias: seg, ter, qua, qui, sex. Tipos de horário: aula, atendimento, extensao. Em descricao e contato do afastamento, {periodo} é trocado pelo nome do período. As datas de início de 2026/2, de 2027/2 e do pós-doutorado são provisórias.",
+  "periodos": [
+    {
+      "nome": "2026/2",
+      "inicio": "2026-08-17",
+      "fim": "2026-12-21",
+      "tipo": "aulas",
+      "disciplinas": [
+        {
+          "sigla": "ED1",
+          "nome": "Estrutura de Dados I",
+          "cursos": [
+            "Ciência da Computação",
+            "Engenharia de Computação"
+          ],
+          "descricao": "Aulas teóricas em sala e práticas no laboratório. Material com código que roda na própria página.",
+          "link": "https://ed1.oberlan.com",
+          "ementa": "https://ementario.ufes.br/ementario/ementarioDisciplina.xhtml?d=34028411"
+        },
+        {
+          "sigla": "PAA",
+          "nome": "Análise e Projeto de Algoritmos",
+          "cursos": [
+            "Ciência da Computação",
+            "Engenharia de Computação"
+          ],
+          "descricao": "Análise de complexidade, recorrências e paradigmas de projeto de algoritmos. Notas de aula em revisão.",
+          "link": "",
+          "ementa": ""
+        }
+      ],
+      "horario": [
+        {
+          "dia": "seg",
+          "inicio": "09:00",
+          "fim": "11:00",
+          "tipo": "aula",
+          "titulo": "PAA",
+          "detalhe": "Análise e Projeto de Algoritmos",
+          "local": "prédio E3, sala S13"
+        },
+        {
+          "dia": "seg",
+          "inicio": "14:00",
+          "fim": "16:00",
+          "tipo": "aula",
+          "titulo": "ED1",
+          "detalhe": "Estrutura de Dados I",
+          "local": "prédio E3, sala S13",
+          "link": "https://ed1.oberlan.com"
+        },
+        {
+          "dia": "ter",
+          "inicio": "11:00",
+          "fim": "13:00",
+          "tipo": "aula",
+          "titulo": "ED1",
+          "detalhe": "Estrutura de Dados I, laboratório",
+          "local": "prédio E3, LabComp",
+          "link": "https://ed1.oberlan.com"
+        },
+        {
+          "dia": "ter",
+          "inicio": "15:00",
+          "fim": "17:00",
+          "tipo": "aula",
+          "titulo": "ED1",
+          "detalhe": "Estrutura de Dados I, laboratório",
+          "local": "prédio E3, LabComp",
+          "link": "https://ed1.oberlan.com"
+        },
+        {
+          "dia": "qua",
+          "inicio": "13:00",
+          "fim": "15:00",
+          "tipo": "aula",
+          "titulo": "PAA",
+          "detalhe": "Análise e Projeto de Algoritmos",
+          "local": "prédio E3, sala S13"
+        }
+      ]
+    },
+    {
+      "nome": "2027/1",
+      "inicio": "2027-03-08",
+      "fim": "2027-07-23",
+      "tipo": "aulas",
+      "disciplinas": [
+        {
+          "sigla": "ED2",
+          "nome": "Estrutura de Dados II",
+          "cursos": [
+            "Ciência da Computação",
+            "Engenharia de Computação"
+          ],
+          "descricao": "Ordenação e estruturas de busca em memória primária e secundária, com implementações em C.",
+          "link": "",
+          "ementa": ""
+        },
+        {
+          "sigla": "SI",
+          "nome": "Segurança da Informação",
+          "cursos": [
+            "Ciência da Computação",
+            "Engenharia de Computação"
+          ],
+          "descricao": "Aulas no laboratório, com desafios práticos no CTF da disciplina.",
+          "link": "https://ctf.oberlan.com",
+          "ementa": ""
+        },
+        {
+          "sigla": "ProgII",
+          "nome": "Programação II",
+          "cursos": [
+            "Matemática Industrial"
+          ],
+          "descricao": "Turma compartilhada com outra docente do departamento.",
+          "link": "",
+          "ementa": ""
+        }
+      ],
+      "horario": [
+        {
+          "dia": "seg",
+          "inicio": "09:00",
+          "fim": "11:00",
+          "tipo": "aula",
+          "titulo": "ED2",
+          "detalhe": "Estrutura de Dados II",
+          "local": "prédio E3, sala S13"
+        },
+        {
+          "dia": "qua",
+          "inicio": "12:00",
+          "fim": "14:00",
+          "tipo": "aula",
+          "titulo": "ProgII",
+          "detalhe": "Programação II",
+          "local": "prédio E3, sala S15"
+        },
+        {
+          "dia": "qui",
+          "inicio": "09:00",
+          "fim": "11:00",
+          "tipo": "aula",
+          "titulo": "ED2",
+          "detalhe": "Estrutura de Dados II",
+          "local": "prédio E3, sala S13"
+        },
+        {
+          "dia": "qui",
+          "inicio": "14:00",
+          "fim": "16:00",
+          "tipo": "aula",
+          "titulo": "SI",
+          "detalhe": "Segurança da Informação",
+          "local": "prédio E3, laboratório LB-CompDCEL",
+          "link": "https://ctf.oberlan.com"
+        },
+        {
+          "dia": "sex",
+          "inicio": "11:00",
+          "fim": "13:00",
+          "tipo": "aula",
+          "titulo": "SI",
+          "detalhe": "Segurança da Informação",
+          "local": "prédio E3, laboratório LB-CompDCEL",
+          "link": "https://ctf.oberlan.com"
+        }
+      ]
+    },
+    {
+      "nome": "2027/2",
+      "inicio": "2027-08-23",
+      "fim": "2027-12-18",
+      "tipo": "afastamento",
+      "afastamento": {
+        "motivo": "Licença capacitação",
+        "descricao": "Em {periodo} não ministro disciplinas. As orientações de IC e TCC continuam normalmente.",
+        "contato": "Para assuntos de disciplinas, procure a coordenação do curso. Para orientações, use o e-mail."
+      }
+    },
+    {
+      "nome": "2028/1 e 2028/2",
+      "inicio": "2028-03-06",
+      "fim": "2029-03-05",
+      "tipo": "afastamento",
+      "afastamento": {
+        "motivo": "Pós-doutorado",
+        "local": "Instituição a definir",
+        "descricao": "Em {periodo} estou afastado das atividades de ensino para o pós-doutorado.",
+        "contato": "Continuo respondendo e-mails sobre orientações em andamento."
+      }
+    }
+  ]
+}
