@@ -13,7 +13,7 @@
       "nome": "Coffee",
       "descricao": "Juiz on-line para problemas no estilo da OBI, usado nas listas de exercícios.",
       "tecnologias": "Flask e Bootstrap",
-      "link": "",
+      "link": "https://coffee.oberlan.com",
       "tipo": "site",
       "ilustracao": "coffee"
     },
@@ -53,7 +53,7 @@
       "nome": "UFES Scheduler",
       "descricao": "Monta a grade de horários do semestre a partir do PPC e dos arquivos do SIGAA.",
       "tecnologias": "Flask e React",
-      "link": "",
+      "link": "grade.oberlan.com",
       "tipo": "site",
       "ilustracao": "scheduler"
     },
