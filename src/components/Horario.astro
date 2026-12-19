@@ -47,7 +47,12 @@
 </section>
 
 <style is:global>
+  /*
+   * No modo escuro o azul-oxford some no fundo, então os blocos de aula
+   * usam um azul mais claro (--aula). No modo claro nada muda.
+   */
   .hr {
+    --aula: light-dark(var(--ox), color-mix(in srgb, var(--ox) 55%, #6f8fd6));
     background: var(--pl);
     padding: 72px 0;
   }
@@ -140,7 +145,7 @@
   }
 
   .aula {
-    background: var(--ox);
+    background: var(--aula);
     color: #fff;
   }
 
@@ -222,7 +227,7 @@
   }
 
   .lg .i-aula {
-    background: var(--ox);
+    background: var(--aula);
   }
 
   .lg .i-atd {
@@ -239,8 +244,8 @@
 
   .dt {
     margin-top: 16px;
-    background: #fff;
-    color: var(--ox);
+    background: light-dark(#fff, var(--bg));
+    color: var(--ink);
     border: 1px solid var(--line);
     border-radius: 14px;
     padding: 20px 24px;
@@ -256,7 +261,7 @@
 
   .dt p {
     margin: 4px 0 0;
-    color: var(--sec);
+    color: light-dark(var(--sec), var(--mut));
     font-size: 16px;
   }
 
@@ -274,7 +279,7 @@
   }
 
   .dt a:hover {
-    background: var(--ox);
+    background: var(--aula);
   }
 
   .ate {
