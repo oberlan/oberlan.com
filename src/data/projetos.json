@@ -11,8 +11,8 @@
     },
     {
       "nome": "Coffee",
-      "descricao": "Juiz on-line para problemas no estilo da OBI, usado nas listas de exercícios.",
-      "tecnologias": "Flask e Bootstrap",
+      "descricao": "Juiz on-line para problemas no estilo da OBI, usado nas listas de exercícios das disciplinas de Programação e Estrutura de Dados.",
+      "tecnologias": "Flask",
       "link": "https://coffee.oberlan.com",
       "tipo": "site",
       "ilustracao": "coffee"
@@ -21,7 +21,7 @@
       "nome": "CodeRunner",
       "descricao": "Executa o código das páginas das disciplinas em sandbox, sobre uma instalação própria do Piston.",
       "tecnologias": "Piston e gateway em Flask",
-      "link": "https://github.com/oberlan/piston",
+      "link": "https://github.com/oberlan/CodeRunner",
       "tipo": "github",
       "ilustracao": "coderunner"
     },
@@ -53,7 +53,7 @@
       "nome": "UFES Scheduler",
       "descricao": "Monta a grade de horários do semestre a partir do PPC e dos arquivos do SIGAA.",
       "tecnologias": "Flask e React",
-      "link": "grade.oberlan.com",
+      "link": "https://grade.oberlan.com",
       "tipo": "site",
       "ilustracao": "scheduler"
     },
